@@ -17,8 +17,12 @@
   "files": [
     "dist"
   ],
+  "publishConfig": {
+    "registry": "https://npm.pkg.github.com"
+  },
   "scripts": {
     "build": "rm -rf dist && tsc -p tsconfig.build.json",
+    "prepack": "pnpm build",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
     "test:watch": "vitest",
@@ -40,7 +44,8 @@
     }
   },
   "peerDependencies": {
-    "@nestjs/common": "^12.5.0"
+    "@nestjs/common": "^12.5.0",
+    "@nestjs/core": "^12.5.0"
   },
   "dependencies": {
     "jose": "^6.2.18",
